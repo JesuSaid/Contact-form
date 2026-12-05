@@ -10,56 +10,62 @@
   <main class="main">
     <h1 class="title">Contact Us</h1>
     <form class="contact">
+      <p aria-atomic="true" aria-live="polite" id="form-feedback"></p>
       <div class="contact__field">
         <label for="name" class="contact__label">First Name</label>
-        <input type="text" name="name" id="name" autocomplete="given-name" required>
-        <p class="contact__error">This field is required</p>
+        <input type="text" name="name" id="name" autocomplete="given-name" aria-describedby="errorName" required>
+        <p class="contact__error" id="errorName" hidden>This field is required</p>
       </div>
 
       <div class="contact__field">
         <label for="last" class="contact__label">Last Name</label>
-        <input type="text" name="last" id="last" autocomplete="family-name" required>
-        <p class="contact__error">This field is required</p>
+        <input type="text" name="last" id="last" autocomplete="family-name" aria-describedby="errorLast" required>
+        <p class="contact__error" id="errorLast" hidden>This field is required</p>
       </div>
 
       <div class="contact__field">
         <label for="email" class="contact__label">Email Address</label>
-        <input type="email" name="email" id="email" autocomplete="email" required>
-        <p class="contact__error">Please enter a valid email address</p>
-        <p class="contact__error">This field is required</p>
+        <input type="email" name="email" id="email" autocomplete="email" aria-describedby="errorEmail" required>
+        <p class="contact__error" id="errorEmail" hidden>This field is required</p>
       </div>
 
       <fieldset class="contact__queryType">
         <legend class="contact__label">Query Type</legend>
         <div class="contact__field">
           <label for="enquiry">General Enquiry</label>
-          <input type="radio" name="query" id="enquiry" value="enquiry" required>
+          <input type="radio" name="query" id="enquiry" value="enquiry" aria-describedby="errorQuery" required>
         </div>
         <div class="contact__field">
           <label for="request">Support Request</label>
-          <input type="radio" name="query" id="request" value="request">
+          <input type="radio" name="query" id="request" value="request" aria-describedby="errorQuery">
         </div>
-        <p class="contact__error">Please select a query type</p>
+        <p class="contact__error" id="errorQuery" hidden>Please select a query type</p>
       </fieldset>
 
       <div class="contact__field">
         <label for="message" class="contact__label">Message</label>
-        <textarea name="message" id="message" required></textarea>
-        <p class="contact__error">This field is required</p>
+        <textarea name="message" id="message" aria-describedby="errorMessage" required></textarea>
+        <p class="contact__error" id="errorMessage" hidden>This field is required</p>
       </div>
 
       <div class="contact__field">
         <label for="consent" class="contact__label">I consent to being contacted by the team</label>
-        <input type="checkbox" name="consent" id="consent" required>
-        <p class="contact__error">To submit this form, please consent to being contacted</p>
+        <input type="checkbox" name="consent" id="consent" aria-describedby="errorConset" required>
+        <p class="contact__error" id="errorConset" hidden>To submit this form, please consent to being contacted</p>
       </div>
 
       <button>Submit</button>
     </form>
+
+    <div role="status"></div>
   </main>
 
-  Message Sent!
-  Thanks for completing the form. We'll be in touch soon!
-
+  <div id="success" hidden>
+    <div class="success__state">
+      <img src="./assets/images/icon-success-check.svg" alt="">
+      <p>Message Sent!</p>
+    </div>
+    <p>Thanks for completing the form. We'll be in touch soon!</p>
+  </div>
 </body>
 </html>
