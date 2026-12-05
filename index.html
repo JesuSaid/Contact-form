@@ -2,51 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Contact form</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <title>Contact form</title>
 </head>
 <body>
+  <main class="main">
+    <h1 class="title">Contact Us</h1>
+    <form class="contact">
+      <div class="contact__field">
+        <label for="name" class="contact__label">First Name</label>
+        <input type="text" name="name" id="name" autocomplete="given-name" required>
+        <p class="contact__error">This field is required</p>
+      </div>
 
-  Contact Us
+      <div class="contact__field">
+        <label for="last" class="contact__label">Last Name</label>
+        <input type="text" name="last" id="last" autocomplete="family-name" required>
+        <p class="contact__error">This field is required</p>
+      </div>
 
-  First Name
-  This field is required
+      <div class="contact__field">
+        <label for="email" class="contact__label">Email Address</label>
+        <input type="email" name="email" id="email" autocomplete="email" required>
+        <p class="contact__error">Please enter a valid email address</p>
+        <p class="contact__error">This field is required</p>
+      </div>
 
-  Last Name
-  This field is required
+      <fieldset class="contact__queryType">
+        <legend class="contact__label">Query Type</legend>
+        <div class="contact__field">
+          <label for="enquiry">General Enquiry</label>
+          <input type="radio" name="query" id="enquiry" value="enquiry" required>
+        </div>
+        <div class="contact__field">
+          <label for="request">Support Request</label>
+          <input type="radio" name="query" id="request" value="request">
+        </div>
+        <p class="contact__error">Please select a query type</p>
+      </fieldset>
 
-  Email Address
-  Please enter a valid email address
-  This field is required
+      <div class="contact__field">
+        <label for="message" class="contact__label">Message</label>
+        <textarea name="message" id="message" required></textarea>
+        <p class="contact__error">This field is required</p>
+      </div>
 
-  Query Type
-  General Enquiry
-  Support Request
-  Please select a query type
+      <div class="contact__field">
+        <label for="consent" class="contact__label">I consent to being contacted by the team</label>
+        <input type="checkbox" name="consent" id="consent" required>
+        <p class="contact__error">To submit this form, please consent to being contacted</p>
+      </div>
 
-  Message
-  This field is required
-
-  I consent to being contacted by the team
-  To submit this form, please consent to being contacted
-
-  Submit
+      <button>Submit</button>
+    </form>
+  </main>
 
   Message Sent!
   Thanks for completing the form. We'll be in touch soon!
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+
 </body>
 </html>
