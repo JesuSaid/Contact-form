@@ -14,15 +14,13 @@
     /* Radios */
     --radius-control: 0.5rem; /*Campos, opciones y boton*/
     --radius-card: 1rem; /* Tarjeta del formulario*/
-
+    /* Tama;os de letras*/
+    --text-base: 1rem;
+    --text-md: 1.125rem;
 }
 
 *, *::before, *::after {
     box-sizing: border-box;
-}
-
-h1, p {
-    margin: 0;
 }
 
 body {
@@ -30,10 +28,37 @@ body {
     font-family: var(--font-family);
     background-color: var(--color-page-background);
     color: var(--color-text);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+h1, p {
+    margin: 0;
 }
 
 button, input, textarea {
     font-family: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.title {
+    letter-spacing: -0.0625rem;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.contact__label {
+    font-size: var(--text-base);
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.contact__error {
+    font-size: var(--text-base);
+    line-height: 1.5;
 }
 
 .contact__queryType {
@@ -41,4 +66,30 @@ button, input, textarea {
     padding: 0;
     min-inline-size: 0;
     border: 0;
+
+}
+
+.contact__option-label {
+    font-size: var(--text-md);
+    line-height: 1.5;
+}
+
+.contact__field > input ,.contact__field > textarea {
+    font-size: var(--text-md);
+    line-height: 1.5;
+}
+
+button {
+    font-size: var(--text-md);
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+#success {
+    color: var(--color-surface);
+}
+
+.success__title {
+    font-size: var(--text-md);
+    font-weight: 700;
 }

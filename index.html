@@ -34,11 +34,11 @@
       <fieldset class="contact__queryType">
         <legend class="contact__label">Query Type</legend>
         <div class="contact__field">
-          <label for="enquiry">General Enquiry</label>
+          <label class="contact__option-label" for="enquiry">General Enquiry</label>
           <input type="radio" name="query" id="enquiry" value="enquiry" aria-describedby="errorQuery" required>
         </div>
         <div class="contact__field">
-          <label for="request">Support Request</label>
+          <label class="contact__option-label" for="request">Support Request</label>
           <input type="radio" name="query" id="request" value="request" aria-describedby="errorQuery">
         </div>
         <p class="contact__error" id="errorQuery" hidden>Please select a query type</p>
@@ -65,7 +65,7 @@
   <div id="success" hidden>
     <div class="success__state">
       <img src="./assets/images/icon-success-check.svg" alt="">
-      <p>Message Sent!</p>
+      <p class="success__title">Message Sent!</p>
     </div>
     <p>Thanks for completing the form. We'll be in touch soon!</p>
   </div>
