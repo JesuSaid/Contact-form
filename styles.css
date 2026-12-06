@@ -1,7 +1,44 @@
+:root {
+    --color-page-background: hsl(148, 38%, 91%);
+    --color-surface: hsl(0, 0%, 100%);
+    --color-text: hsl(187, 24%, 22%);
+    --color-border: hsl(186, 15%, 59%);
+    --color-accent: hsl(169, 82%, 27%);
+    --color-error: hsl(0, 66%, 54%);
+    --font-family: Karla, sans-serif;
+    /* Formulario */
+    --space-sm: 0.5rem; /* Etiqueta y control*/
+    --space-md: 1rem; /* Columnas y opciones */
+    --space-lg: 1.5rem; /* Campos; padding movil de la tarjeta */
+    --space-xl: 2.5rem; /* Separaciones mayores; padding de escritorio */
+    /* Radios */
+    --radius-control: 0.5rem; /*Campos, opciones y boton*/
+    --radius-card: 1rem; /* Tarjeta del formulario*/
+
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+h1, p {
+    margin: 0;
+}
+
 body {
-    font-family: Karla, sans-serif;
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--color-page-background);
+    color: var(--color-text);
 }
 
 button, input, textarea {
     font-family: inherit;
+}
+
+.contact__queryType {
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+    border: 0;
 }
