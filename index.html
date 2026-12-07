@@ -11,23 +11,23 @@
 <body>
   <main class="main">
     <h1 class="title">Contact Us</h1>
+    <p aria-atomic="true" aria-live="polite" id="form-feedback"></p>
     <form class="contact">
-      <p aria-atomic="true" aria-live="polite" id="form-feedback"></p>
-      <div class="contact__field">
+      <div class="contact__field contact__field--text">
         <label for="name" class="contact__label">First Name</label>
-        <input type="text" name="name" id="name" autocomplete="given-name" aria-describedby="errorName" required>
+        <input class="contact__input" type="text" name="name" id="name" autocomplete="given-name" aria-describedby="errorName" required>
         <p class="contact__error" id="errorName" hidden>This field is required</p>
       </div>
 
-      <div class="contact__field">
+      <div class="contact__field contact__field--text">
         <label for="last" class="contact__label">Last Name</label>
-        <input type="text" name="last" id="last" autocomplete="family-name" aria-describedby="errorLast" required>
+        <input class="contact__input" type="text" name="last" id="last" autocomplete="family-name" aria-describedby="errorLast" required>
         <p class="contact__error" id="errorLast" hidden>This field is required</p>
       </div>
 
-      <div class="contact__field">
+      <div class="contact__field contact__field--text">
         <label for="email" class="contact__label">Email Address</label>
-        <input type="email" name="email" id="email" autocomplete="email" aria-describedby="errorEmail" required>
+        <input class="contact__input" type="email" name="email" id="email" autocomplete="email" aria-describedby="errorEmail" required>
         <p class="contact__error" id="errorEmail" hidden>This field is required</p>
       </div>
 
@@ -44,9 +44,9 @@
         <p class="contact__error" id="errorQuery" hidden>Please select a query type</p>
       </fieldset>
 
-      <div class="contact__field">
+      <div class="contact__field contact__field--text">
         <label for="message" class="contact__label">Message</label>
-        <textarea name="message" id="message" aria-describedby="errorMessage" required></textarea>
+        <textarea class="contact__input" name="message" id="message" aria-describedby="errorMessage" required></textarea>
         <p class="contact__error" id="errorMessage" hidden>This field is required</p>
       </div>
 

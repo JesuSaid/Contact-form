@@ -57,10 +57,23 @@ button, input, textarea {
     line-height: 1.2;
 }
 
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-block-start: var(--space-lg);
+}
+
 .contact__label {
     font-size: var(--text-base);
     line-height: 1.5;
     font-weight: 400;
+}
+
+.contact__field--text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
 }
 
 .contact__error {
@@ -81,9 +94,23 @@ button, input, textarea {
     line-height: 1.5;
 }
 
-.contact__field > input ,.contact__field > textarea {
+.contact__input {
     font-size: var(--text-md);
     line-height: 1.5;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    padding-inline: var(--space-lg);
+    inline-size: 100%;
+}
+
+input.contact__input {
+    min-block-size: 3.1875rem;
+}
+
+textarea.contact__input {
+    block-size: 15rem;
+    resize: vertical;
 }
 
 button {
