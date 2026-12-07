@@ -33,13 +33,15 @@
 
       <fieldset class="contact__queryType">
         <legend class="contact__label">Query Type</legend>
-        <div class="contact__field">
-          <label class="contact__option-label" for="enquiry">General Enquiry</label>
-          <input type="radio" name="query" id="enquiry" value="enquiry" aria-describedby="errorQuery" required>
-        </div>
-        <div class="contact__field">
-          <label class="contact__option-label" for="request">Support Request</label>
-          <input type="radio" name="query" id="request" value="request" aria-describedby="errorQuery">
+        <div class="contact__options">
+          <label class="contact__field contact__field--option" for="enquiry">
+            <span class="contact__option-label" >General Enquiry</span>
+            <input class="contact__option-selected" type="radio" name="query" id="enquiry" value="enquiry" aria-describedby="errorQuery" required>
+          </label>
+          <label class="contact__field contact__field--option" for="request">
+            <span class="contact__option-label" >Support Request</span>
+            <input class="contact__option-selected" type="radio" name="query" id="request" value="request" aria-describedby="errorQuery">
+          </label>
         </div>
         <p class="contact__error" id="errorQuery" hidden>Please select a query type</p>
       </fieldset>
@@ -50,13 +52,15 @@
         <p class="contact__error" id="errorMessage" hidden>This field is required</p>
       </div>
 
-      <div class="contact__field">
-        <label for="consent" class="contact__label">I consent to being contacted by the team</label>
-        <input type="checkbox" name="consent" id="consent" aria-describedby="errorConset" required>
+      <div class="contact__field contact__field--consent">
+        <div class="contact__consent">
+          <label for="consent" class="contact__label">I consent to being contacted by the team</label>
+          <input class="contact__consent-checked" type="checkbox" name="consent" id="consent" aria-describedby="errorConset" required>
+        </div>
         <p class="contact__error" id="errorConset" hidden>To submit this form, please consent to being contacted</p>
       </div>
 
-      <button>Submit</button>
+      <button class="contact__button">Submit</button>
     </form>
 
     <div role="status"></div>
