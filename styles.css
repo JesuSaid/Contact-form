@@ -43,6 +43,13 @@ button, input, textarea {
     line-height: inherit;
 }
 
+.main {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: var(--space-lg);
+    margin: 2rem 1rem;
+}
+
 .title {
     letter-spacing: -0.0625rem;
     font-weight: 700;
