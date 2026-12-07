@@ -242,8 +242,22 @@ textarea.contact__input {
     background-color: var(--color-text);
 }
 
-#success {
+.success {
     color: var(--color-surface);
+    background-color: var(--color-text);
+    padding: var(--space-lg);
+    border-radius: 0.75rem;
+    margin-inline: auto;
+    margin-block-start: 1rem;
+    inline-size: calc(100% - 2rem);
+    max-inline-size: 28.125rem;
+}
+
+.success__state {
+    display: flex;
+    gap: var(--space-sm);
+    padding-block-end: var(--space-sm);
+    align-items: center;
 }
 
 .success__title {
