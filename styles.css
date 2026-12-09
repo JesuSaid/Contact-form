@@ -182,7 +182,7 @@ textarea.contact__input {
     outline-offset: 0.25rem;
 }
 
- .contact__input:focus-visible, .contact__consent-checked:focus-visible {
+.contact__input:focus-visible, .contact__consent-checked:focus-visible {
     outline: 0.125rem solid var(--color-accent);
     outline-offset: 0.25rem;
  }
@@ -267,4 +267,43 @@ textarea.contact__input {
 
 .contact__input[aria-invalid="true"] {
     border: 1px solid var(--color-error);
+}
+
+@media screen and (min-width: 40rem) {
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .main {
+        inline-size: calc(100% - 5rem);
+        max-inline-size: 46rem;
+        padding: var(--space-xl);
+    }
+
+    .contact {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-lg);
+        column-gap: var(--space-md);
+    }
+
+    .contact > :not(.contact__field--name, .contact__field--last) {
+        grid-column: 1/-1;
+    }
+
+    .contact__options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    textarea.contact__input {
+        block-size: 10rem;
+    }
+}
+
+@media screen and (min-width: 64rem) {
+    textarea.contact__input {
+        block-size: 6.5625rem;
+    }
 }
