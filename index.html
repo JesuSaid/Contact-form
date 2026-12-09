@@ -21,28 +21,28 @@
     <p aria-atomic="true" aria-live="polite" id="form-feedback"></p>
     <form class="contact">
       <div class="contact__field contact__field--text contact__field--name">
-        <label for="name" class="contact__label">First Name</label>
+        <label for="name" class="contact__label">First Name<span class="contact__required" aria-hidden="true">*</span></label>
         <input class="contact__input" type="text" name="name" id="name" autocomplete="given-name" aria-describedby="errorName" required>
         <p class="contact__error" id="errorName" hidden>This field is required</p>
       </div>
 
       <div class="contact__field contact__field--text contact__field--last">
-        <label for="last" class="contact__label">Last Name</label>
+        <label for="last" class="contact__label">Last Name<span class="contact__required" aria-hidden="true">*</span></label>
         <input class="contact__input" type="text" name="last" id="last" autocomplete="family-name" aria-describedby="errorLast" required>
         <p class="contact__error" id="errorLast" hidden>This field is required</p>
       </div>
 
       <div class="contact__field contact__field--text">
-        <label for="email" class="contact__label">Email Address</label>
+        <label for="email" class="contact__label">Email Address<span class="contact__required" aria-hidden="true">*</span></label>
         <input class="contact__input" type="email" name="email" id="email" autocomplete="email" aria-describedby="errorEmail" required>
         <p class="contact__error" id="errorEmail" hidden>This field is required</p>
       </div>
 
       <fieldset class="contact__queryType">
-        <legend class="contact__label">Query Type</legend>
+        <legend class="contact__label">Query Type<span class="contact__required" aria-hidden="true">*</span></legend>
         <div class="contact__options">
           <label class="contact__field contact__field--option contact__field--enquiry" for="enquiry">
-            <span class="contact__option-label" >General Enquiry</span>
+            <span class="contact__option-label">General Enquiry</span>
             <input class="contact__option-selected" type="radio" name="query" id="enquiry" value="enquiry" aria-describedby="errorQuery" required>
           </label>
           <label class="contact__field contact__field--option contact__field--request" for="request">
@@ -54,14 +54,14 @@
       </fieldset>
 
       <div class="contact__field contact__field--text">
-        <label for="message" class="contact__label">Message</label>
+        <label for="message" class="contact__label">Message<span class="contact__required" aria-hidden="true">*</span></label>
         <textarea class="contact__input" name="message" id="message" aria-describedby="errorMessage" required></textarea>
         <p class="contact__error" id="errorMessage" hidden>This field is required</p>
       </div>
 
       <div class="contact__field contact__field--consent">
         <div class="contact__consent">
-          <label for="consent" class="contact__label">I consent to being contacted by the team</label>
+          <label for="consent" class="contact__label">I consent to being contacted by the team<span class="contact__required" aria-hidden="true">*</span></label>
           <input class="contact__consent-checked" type="checkbox" name="consent" id="consent" aria-describedby="errorConset" required>
         </div>
         <p class="contact__error" id="errorConset" hidden>To submit this form, please consent to being contacted</p>

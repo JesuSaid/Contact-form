@@ -154,6 +154,7 @@ button, input, textarea {
 
 .contact__input {
     font-size: var(--text-md);
+    color: inherit;
     line-height: 1.5;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
@@ -267,6 +268,11 @@ textarea.contact__input {
 
 .contact__input[aria-invalid="true"] {
     border: 1px solid var(--color-error);
+}
+
+.contact__required {
+    color: var(--color-accent);
+    margin-inline-start: var(--space-sm);
 }
 
 @media screen and (min-width: 40rem) {
