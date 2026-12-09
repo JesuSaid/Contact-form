@@ -248,7 +248,7 @@ textarea.contact__input {
     padding: var(--space-lg);
     border-radius: 0.75rem;
     margin-inline: auto;
-    margin-block-start: 1rem;
+    margin-block-start: var(--space-lg);
     inline-size: calc(100% - 2rem);
     max-inline-size: 28.125rem;
 }
@@ -307,5 +307,18 @@ textarea.contact__input {
 @media screen and (min-width: 64rem) {
     textarea.contact__input {
         block-size: 6.5625rem;
+    }
+}
+
+@media screen and (min-width: 64rem) and (min-height: 60rem) {
+    body {
+        position: relative;
+    }
+
+    .success {
+        position: absolute;
+        inset-block-start: var(--space-lg);
+        inset-inline: 0;
+        margin-block-start: 0;
     }
 }
