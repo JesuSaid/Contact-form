@@ -274,6 +274,8 @@ textarea.contact__input {
         display: flex;
         flex-direction: column;
         align-items: center;
+        min-block-size: 100svh;
+        justify-content: center;
     }
     .main {
         inline-size: calc(100% - 5rem);
