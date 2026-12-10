@@ -44,7 +44,8 @@ form.addEventListener('input', () => {
 })
 
 function validateName() {
-    if (inputName.validity.valueMissing === true) {
+    const nameClean = inputName.value.trim()
+    if (nameClean === "") {
         nameEmpty()
         return false
     } else {
@@ -54,7 +55,8 @@ function validateName() {
 }
 
 function validateLast() {
-    if (inputLast.validity.valueMissing === true) {
+    const lastClean = inputLast.value.trim()
+    if (lastClean === "") {
         lastEmpty()
         return false
     } else {
@@ -77,7 +79,8 @@ function validateEmail() {
 }
 
 function validateMessage() {
-    if (inputMessage.validity.valueMissing === true) {
+    const messageClean = inputMessage.value.trim()
+    if (messageClean === "") {
         messageEmpty()
         return false
     } else {
