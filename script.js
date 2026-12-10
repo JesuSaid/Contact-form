@@ -12,6 +12,7 @@ const inputConsent = document.getElementById('consent')
 const errorQuery = document.getElementById('errorQuery')
 const inputEnquiry = document.getElementById('enquiry')
 const inputRequest = document.getElementById('request')
+const success = document.getElementById('success')
 
 let sendForm = false
 
@@ -26,7 +27,7 @@ form.addEventListener('submit', (event) => {
     const statusConsent = validateConsent()
     
     if (statusName && statusLast && statusEmail && statusQuery && statusMessage && statusConsent) {
-        console.log("dentro del if")
+        success.removeAttribute('hidden')
     }
 })
 
