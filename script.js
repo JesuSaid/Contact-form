@@ -7,6 +7,8 @@ const errorEmail = document.getElementById('errorEmail')
 const inputEmail = document.getElementById('email')
 const errorMessage = document.getElementById('errorMessage')
 const inputMessage = document.getElementById('message')
+const errorConsent = document.getElementById('errorConsent')
+const inputConsent = document.getElementById('consent')
 
 let sendForm = false
 
@@ -17,7 +19,8 @@ form.addEventListener('submit', (event) => {
     const statusLast = validateLast()
     const statusEmail = validateEmail()
     const statusMessage = validateMessage()
-    if (statusName && statusLast && statusEmail && statusMessage) {
+    const statusConsent = validateConsent()
+    if (statusName && statusLast && statusEmail && statusMessage && statusConsent) {
         console.log("dentro del if")
     }
 })
@@ -29,6 +32,7 @@ form.addEventListener('input', () => {
         validateLast()
         validateEmail()
         validateMessage()
+        validateConsent()
     }
 })
 
@@ -71,6 +75,16 @@ function validateMessage() {
         return false
     } else {
         messageCorrect()
+        return true
+    }
+}
+
+function validateConsent() {
+    if (inputConsent.validity.valueMissing === true) {
+        consentEmpty()
+        return false
+    } else {
+        consentCorrect()
         return true
     }
 }
@@ -120,4 +134,14 @@ function messageEmpty() {
 function messageCorrect() {
     errorMessage.setAttribute('hidden', '')
     inputMessage.setAttribute('aria-invalid', 'false')
+}
+
+function consentEmpty() {
+    errorConsent.removeAttribute('hidden')
+    inputConsent.setAttribute('aria-invalid', 'true')
+}
+
+function consentCorrect() {
+    errorConsent.setAttribute('hidden', '')
+    inputConsent.setAttribute('aria-invalid', 'false')
 }
