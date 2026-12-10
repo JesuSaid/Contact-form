@@ -18,6 +18,7 @@ let sendForm = false
 
 form.addEventListener('submit', (event) => {
     event.preventDefault()
+    success.setAttribute('hidden','')
     sendForm = true
     const statusName = validateName()
     const statusLast = validateLast()
