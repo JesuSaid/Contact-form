@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./styles.css">
   <title>Contact form</title>
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <div id="success" class="success" hidden>
@@ -19,7 +20,7 @@
   <main class="main">
     <h1 class="title">Contact Us</h1>
     <p aria-atomic="true" aria-live="polite" id="form-feedback"></p>
-    <form class="contact">
+    <form class="contact" novalidate>
       <div class="contact__field contact__field--text contact__field--name">
         <label for="name" class="contact__label">First Name<span class="contact__required" aria-hidden="true">*</span></label>
         <input class="contact__input" type="text" name="name" id="name" autocomplete="given-name" aria-describedby="errorName" required>
