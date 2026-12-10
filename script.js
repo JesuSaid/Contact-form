@@ -5,6 +5,8 @@ const errorLast = document.getElementById('errorLast')
 const inputLast = document.getElementById('last')
 const errorEmail = document.getElementById('errorEmail')
 const inputEmail = document.getElementById('email')
+const errorMessage = document.getElementById('errorMessage')
+const inputMessage = document.getElementById('message')
 
 let sendForm = false
 
@@ -14,7 +16,8 @@ form.addEventListener('submit', (event) => {
     const statusName = validateName()
     const statusLast = validateLast()
     const statusEmail = validateEmail()
-    if (statusName && validateLast && statusEmail) {
+    const statusMessage = validateMessage()
+    if (statusName && statusLast && statusEmail && statusMessage) {
         console.log("dentro del if")
     }
 })
@@ -25,6 +28,7 @@ form.addEventListener('input', () => {
         validateName()
         validateLast()
         validateEmail()
+        validateMessage()
     }
 })
 
@@ -57,6 +61,16 @@ function validateEmail() {
         return false
     } else {
         emailCorrect()
+        return true
+    }
+}
+
+function validateMessage() {
+    if (inputMessage.validity.valueMissing === true) {
+        messageEmpty()
+        return false
+    } else {
+        messageCorrect()
         return true
     }
 }
@@ -96,4 +110,14 @@ function emailInvalid() {
 function emailCorrect() {
     errorEmail.setAttribute('hidden', '')
     inputEmail.setAttribute('aria-invalid', 'false')
+}
+
+function messageEmpty() {
+    errorMessage.removeAttribute('hidden')
+    inputMessage.setAttribute('aria-invalid', 'true')
+}
+
+function messageCorrect() {
+    errorMessage.setAttribute('hidden', '')
+    inputMessage.setAttribute('aria-invalid', 'false')
 }
