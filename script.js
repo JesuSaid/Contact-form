@@ -9,6 +9,9 @@ const errorMessage = document.getElementById('errorMessage')
 const inputMessage = document.getElementById('message')
 const errorConsent = document.getElementById('errorConsent')
 const inputConsent = document.getElementById('consent')
+const errorQuery = document.getElementById('errorQuery')
+const inputEnquiry = document.getElementById('enquiry')
+const inputRequest = document.getElementById('request')
 
 let sendForm = false
 
@@ -18,9 +21,11 @@ form.addEventListener('submit', (event) => {
     const statusName = validateName()
     const statusLast = validateLast()
     const statusEmail = validateEmail()
+    const statusQuery = validateQuery()
     const statusMessage = validateMessage()
     const statusConsent = validateConsent()
-    if (statusName && statusLast && statusEmail && statusMessage && statusConsent) {
+    
+    if (statusName && statusLast && statusEmail && statusQuery && statusMessage && statusConsent) {
         console.log("dentro del if")
     }
 })
@@ -33,6 +38,7 @@ form.addEventListener('input', () => {
         validateEmail()
         validateMessage()
         validateConsent()
+        validateQuery()
     }
 })
 
@@ -85,6 +91,16 @@ function validateConsent() {
         return false
     } else {
         consentCorrect()
+        return true
+    }
+}
+
+function validateQuery() {
+    if (inputEnquiry.validity.valueMissing === true || inputRequest.validity.valueMissing === true) {
+        queryEmpty()
+        return false
+    } else {
+        queryCorrect()
         return true
     }
 }
@@ -144,4 +160,16 @@ function consentEmpty() {
 function consentCorrect() {
     errorConsent.setAttribute('hidden', '')
     inputConsent.setAttribute('aria-invalid', 'false')
+}
+
+function queryEmpty() {
+    errorQuery.removeAttribute('hidden')
+    inputEnquiry.setAttribute('aria-invalid', 'true')
+    inputRequest.setAttribute('aria-invalid', 'true')
+}
+
+function queryCorrect() {
+    errorQuery.setAttribute('hidden', '')
+    inputEnquiry.setAttribute('aria-invalid', 'false')
+    inputRequest.setAttribute('aria-invalid', 'false')
 }
