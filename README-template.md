@@ -92,9 +92,13 @@ If you want more help with writing markdown, we'd recommend checking out [The Ma
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+Optional future work, separate from the original challenge requirements:
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+- Add an error summary with a count of fields containing errors.
+- Evaluate moving focus automatically to the first invalid control after submission, coordinating it with screen reader announcements.
+- Explore regular expressions for the format of Spanish first and last names, including accented letters, spaces, hyphens, and apostrophes. Format checks cannot establish whether a name is real or correct.
+
+Screen reader announcements for inputs, existing error messages, and the success notification remain part of the original challenge and must be completed and tested in the main implementation.
 
 ### Useful resources
 
