@@ -1,113 +1,189 @@
-# Frontend Mentor - Contact form
+# Contact form · Frontend Mentor
 
-![Design preview for the Contact form coding challenge](./design/desktop-preview.jpg)
+[English version](./README-en.md)
 
-## Welcome! 👋
+Formulario de contacto responsive desarrollado como reto de nivel Junior de [Frontend Mentor](https://www.frontendmentor.io/challenges/contact-form--G-hYlqKJj). El proyecto reúne HTML semántico, un sistema visual con CSS y validación con JavaScript, con especial atención al teclado, los estados de los controles y los anuncios accesibles.
 
-Thanks for checking out this front-end coding challenge.
+El envío es una **simulación en el navegador**: no existe un backend, no se envían correos y no se almacenan los datos del formulario.
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- [Ver sitio en GitHub Pages](https://jesusaid.github.io/Contact-form/)
+- [Repositorio en GitHub](https://github.com/JesuSaid/Contact-form)
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+![Formulario de contacto en escritorio, con los nombres y las opciones de consulta distribuidos en dos columnas.](./assets/images/screenshot-desktop.png)
 
-## The challenge
+## Contenido
 
-Your challenge is to build out this contact form and get it looking as close to the design as possible. Pay particular attention to making this form accessible. Building accessible forms is a key skill for front-end developers. So this is a perfect challenge to practice.
+- [Funcionalidades](#funcionalidades)
+- [Capturas](#capturas)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
+- [Decisiones de implementación](#decisiones-de-implementación)
+- [Aprendizajes](#aprendizajes)
+- [Pruebas y alcance](#pruebas-y-alcance)
+- [Ejecución local](#ejecución-local)
+- [Estructura](#estructura)
+- [Trabajo futuro](#trabajo-futuro)
+- [Referencias](#referencias)
+- [Autoría y colaboración con IA](#autoría-y-colaboración-con-ia)
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+## Funcionalidades
 
-Your users should be able to: 
+- Campos obligatorios de nombre, apellido, correo, tipo de consulta, mensaje y consentimiento.
+- Validación de campos vacíos y de texto compuesto únicamente por espacios en nombres y mensaje.
+- Mensajes distintos para correo vacío y formato de correo incorrecto, usando la validación nativa de `type="email"`.
+- Presentación de todos los errores del intento de envío y actualización al corregir los controles después del primer intento.
+- Conservación de los datos durante los errores y después del envío válido.
+- Radios de selección exclusiva y casilla de consentimiento con etiquetas activables.
+- Estados de hover, foco, selección y error; mensajes asociados mediante `aria-describedby` y estado mediante `aria-invalid`.
+- Regiones de error `aria-live="polite"` y una región `role="status"` para confirmar el éxito.
+- Aviso visual de éxito, limpieza del estado anterior en nuevos intentos y anuncio diferido para envíos válidos consecutivos.
+- Diseño desde 320 px y área de mensaje redimensionable verticalmente.
 
-- Complete the form and see a success toast message upon successful submission
-- Receive form validation messages if:
-  - A required field has been missed
-  - The email address is not formatted correctly
-- Complete the form only using their keyboard
-- Have inputs, error messages, and the success message announced on their screen reader
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+La interfaz conserva los textos originales en inglés y declara `lang="en"`. Estos README documentan el proyecto en dos idiomas; la aplicación no incorpora un selector de idioma.
 
-### Want some support on the challenge? 
+## Capturas
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+Capturas reales de la implementación local, tomadas con Chrome 158 a escala 1×. Las imágenes de los estados de error y éxito se obtuvieron mediante el funcionamiento del formulario; los datos de ejemplo son ficticios.
 
-## Where to find everything
+| Vista | Resolución | Captura |
+| --- | --- | --- |
+| Escritorio | 1440 × 1029 | [Abrir](./assets/images/screenshot-desktop.png) |
+| Tablet | 768 × 1024 | [Abrir](./assets/images/screenshot-tablet.png) |
+| Móvil | 375 × 1138 | [Abrir](./assets/images/screenshot-mobile-375.png) |
+| Móvil estrecho | 320 × 1138 | [Abrir](./assets/images/screenshot-mobile-320.png) |
+| Errores y foco de teclado | 1440 × 1029 | [Abrir](./assets/images/screenshot-errors.png) |
+| Envío correcto | 1440 × 1029 | [Abrir](./assets/images/screenshot-success.png) |
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Móvil
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+<img src="./assets/images/screenshot-mobile-375.png" alt="Formulario en una columna a 375 px, con el consentimiento en dos líneas y el botón al final." width="375">
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Errores
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+![Formulario con los seis mensajes de error, un correo de formato incorrecto y foco visible en First Name.](./assets/images/screenshot-errors.png)
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Éxito
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+![Formulario con datos ficticios conservados, consulta y consentimiento seleccionados, y aviso Message Sent sobre la tarjeta.](./assets/images/screenshot-success.png)
 
-## Using AI coding assistants
+## Tecnologías utilizadas
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- **HTML5:** formulario, etiquetas, `fieldset`, `legend`, controles nativos, `required` y autocompletado.
+- **CSS:** propiedades personalizadas, Flexbox, Grid, media queries, propiedades lógicas, `calc()`, `:has()`, `:is()`, `:focus-visible`, `:empty` y anidamiento nativo.
+- **JavaScript sin frameworks:** DOM, eventos `submit` e `input`, `ValidityState`, `trim()`, `textContent`, `setTimeout()` y `clearTimeout()`.
+- **Recursos locales:** Karla en pesos 400 y 700 con `font-display: swap`, iconos SVG y favicon proporcionados con el reto.
+- **Git y GitHub:** control de versiones por hitos y alojamiento estático mediante GitHub Pages.
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+No se requieren paquetes, compilación ni herramientas de construcción para ejecutar la aplicación. Chrome y Python se utilizaron como herramientas auxiliares para comprobaciones y capturas; no son dependencias de la aplicación.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+## Decisiones de implementación
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### Semántica y controles
 
-## Building your project
+Los radios comparten `name` y se agrupan con `fieldset` y `legend`. El consentimiento usa un checkbox independiente. Se mantiene el comportamiento nativo de Tab, flechas y Espacio, y las etiquetas permiten activar las opciones completas.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+Los asteriscos son decorativos para el lector de pantalla mediante `aria-hidden="true"`; la obligatoriedad permanece en los atributos `required`. El foco visible se distingue de la selección y del borde rojo de los campos de texto inválidos.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Sistema visual y responsive
 
-## Deploying your project
+Los colores, la tipografía, los espacios y los radios reutilizables están centralizados en `:root`. Las clases siguen una organización BEM y se prefieren propiedades lógicas. Las dimensiones usan principalmente `rem`, con interlineado proporcional y unidades de layout cuando corresponden.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+La base es móvil: una columna, márgenes laterales y tarjeta capaz de crecer. Desde `40rem` se emplea Grid para nombres y opciones en dos columnas, con un ancho máximo de tarjeta de `46rem`. La altura inicial del mensaje pasa de `15rem` a `10rem` y, desde `64rem`, a `6.5625rem`. Se conserva `resize: vertical`.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+En escritorio de al menos `64rem` de ancho y `60rem` de alto, el aviso de éxito se sitúa a `1.5rem` del borde superior sin desplazar la tarjeta. En otras ventanas participa en el flujo para permitir el desplazamiento sin superponer el aviso a los campos.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### Validación y corrección
 
-## Create a custom `README.md`
+`novalidate` permite presentar mensajes propios, conservando `required` y consultando `validity.valueMissing` y `validity.typeMismatch`. Para nombres y mensaje se comprueba también el valor obtenido con `trim()`, sin modificar lo que escribió el usuario.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+El evento `submit` impide la navegación, ejecuta las seis validaciones y confirma únicamente si todas devuelven `true`. Después del primer intento, el evento `input` vuelve a ejecutar las comprobaciones. Corregir los datos retira los errores, pero no provoca un envío.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+Las funciones de comprobación y las de presentación están separadas. Los mensajes se escriben con `textContent` y se comparan antes de volver a asignarlos, evitando actualizaciones de texto idénticas en cada pulsación.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### Anuncios y éxito
 
-## Submitting your solution
+Los párrafos de error existen vacíos desde la carga, con `aria-live="polite"` y `aria-atomic="true"`. Se rellenan al detectar errores y se vacían al corregir. La regla `.contact__error:empty` los saca del flujo mientras no tienen contenido, sin usar `hidden` para esas regiones.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+La confirmación utiliza una región `role="status"` separada del aviso visual y una clase `visually-hidden`. En cada nuevo intento se cancela el anuncio pendiente, se vacía la región y se oculta el aviso anterior. Si todo es válido, se muestra el aviso y se escribe su anuncio mediante `setTimeout(..., 0)`, separando la limpieza y la actualización en tareas distintas.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+El temporizador no cierra el aviso. Los valores se conservan, el aviso permanece hasta el siguiente intento y el foco no se mueve automáticamente.
 
-## Sharing your solution
+## Aprendizajes
 
-There are multiple places you can share your solution:
+- Construir primero la estructura y el comportamiento nativo facilita después el diseño y la validación.
+- Separar los tokens de diseño de las medidas particulares permite reutilizar decisiones sin crear una variable para cada valor.
+- El orden de la cascada importa: `:empty` debe prevalecer sobre los márgenes de los errores de consulta y consentimiento; el borde de error debe mantenerse junto con un foco distinguible.
+- `required` no rechaza por sí solo los espacios en campos de texto; `trim()` permite detectarlos sin borrar la entrada.
+- Asociar un mensaje mediante `aria-describedby` y anunciar un cambio mediante una región viva resuelve necesidades diferentes.
+- Leer un atributo con `getAttribute()` no equivale a modificarlo con `setAttribute()`.
+- Las comprobaciones responsive deben incluir límites de breakpoints, altura disponible, errores y zoom.
+- Trabajar por hitos y commits descriptivos en inglés ayuda a revisar cambios relacionados: estructura, fundamentos, móvil, responsive, validación y accesibilidad.
+- Conviene distinguir desde el principio los requisitos del reto de las mejoras opcionales.
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+## Pruebas y alcance
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+Durante el desarrollo se realizaron comprobaciones automatizadas en Chrome sobre Windows mediante un servidor local y perfiles temporales. Las capturas de esta documentación se generaron con Chrome `158.0.8127.109`.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+| Área | Comprobaciones registradas |
+| --- | --- |
+| Responsive | 320, 375, 768 y 1440 px; límites 639/640 y 1023/1024 px; ventanas bajas y límite de altura 959/960 px para el aviso. |
+| Reflow y zoom | Zoom real al 200 % y 400 % durante el desarrollo; sin desbordamiento horizontal y con Submit alcanzable mediante scroll en los casos comprobados. |
+| Validación | Vacío total, formato de correo incorrecto, espacios, consulta, consentimiento, corrección y conservación de valores. |
+| Teclado | Orden de Tab, cambio de radio con flechas, activación de consentimiento con Espacio y foco visible; selección desde la tarjeta. |
+| Nuevos intentos | Válido → válido → inválido; envíos rápidos y cancelación de la confirmación pendiente. |
+| Presentación | Regiones inicialmente vacías, errores con separación de 8 px y ausencia de reescrituras de mensajes idénticos en los casos comprobados. |
+| Recursos | Carga de fuentes, SVG y favicon; sin errores HTTP ni excepciones de JavaScript en las sesiones registradas. |
+| Árbol de accesibilidad | Región de éxito disponible con las propiedades de `status`, sin quedar excluida por la ocultación visual. |
 
-## Got feedback for us?
+El autor dio por completadas las comprobaciones manuales de anuncios con lector de pantalla y la revisión final. No se registraron el lector, el navegador ni sus versiones para esas pruebas manuales. Las comprobaciones automatizadas del DOM y del árbol de accesibilidad no sustituyen una prueba auditiva.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+Las capturas corresponden a la versión local. La comprobación de que GitHub Pages publique esta misma versión queda pendiente del siguiente push y de su verificación.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+## Ejecución local
 
-**Have fun building!** 🚀
+Clona el repositorio y abre `index.html` en un navegador moderno. También puedes servir la carpeta por HTTP con Python 3:
+
+```sh
+git clone https://github.com/JesuSaid/Contact-form.git
+cd Contact-form
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Abre [http://127.0.0.1:8000](http://127.0.0.1:8000). No hace falta instalar dependencias. El flujo de validación personalizada requiere JavaScript; el formato del correo no comprueba que la dirección exista ni que pueda recibir mensajes.
+
+## Estructura
+
+```text
+Contact-form/
+├── assets/
+│   ├── fonts/static/       # Karla Regular y Bold
+│   └── images/             # Iconos, favicon y capturas reales
+├── index.html              # Estructura y regiones accesibles
+├── fonts.css               # Fuentes locales
+├── styles.css              # Tokens, componentes, estados y responsive
+├── script.js               # Validación, corrección y éxito simulado
+├── style-guide.md          # Guía visual original
+├── README.md               # Documentación en español
+└── README-en.md            # Documentación en inglés
+```
+
+## Trabajo futuro
+
+Estas mejoras son opcionales y están fuera de la implementación actual:
+
+- Añadir un resumen de errores con un contador de campos afectados.
+- Evaluar el traslado automático del foco al primer control inválido, coordinándolo con los anuncios para evitar repeticiones.
+- Explorar expresiones regulares para el formato de nombres y apellidos escritos en español, contemplando tildes, `ñ`, `ü`, espacios, guiones y apóstrofos. Una expresión regular valida un formato; no confirma que el nombre sea real ni que esté escrito correctamente.
+
+## Referencias
+
+- [Reto original de Frontend Mentor](https://www.frontendmentor.io/challenges/contact-form--G-hYlqKJj) y [guía de estilos incluida](./style-guide.md).
+- [Penpot: referencias](https://design.penpot.app/?screen=workspace&team-id=2f1be954-9d1b-812a-8008-e7176a4d30b3&file-id=7d5e2cb5-c062-80eb-8009-0bedd6468514&page-id=7d5e2cb5-c062-80eb-8009-0bedd6468515) y [guía visual](https://design.penpot.app/?screen=workspace&team-id=2f1be954-9d1b-812a-8008-e7176a4d30b3&file-id=7d5e2cb5-c062-80eb-8009-0bedd6468514&page-id=755543aa-1422-80fe-8009-0beff8b3926a).
+- [MDN: validación de restricciones HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation).
+- [MDN: regiones vivas de ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).
+- [MDN: rol `status`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role).
+
+## Autoría y colaboración con IA
+
+Desarrollado por [JesuSaid](https://github.com/JesuSaid). El diseño y los recursos originales pertenecen al reto de Frontend Mentor.
+
+Se utilizó ChatGPT/Codex como apoyo para organizar el trabajo por hitos, explicar conceptos, revisar código, depurar problemas, realizar comprobaciones, tomar capturas y redactar esta documentación. La implementación se trabajó como ejercicio guiado, priorizando comprender cada cambio y separar las funcionalidades exigidas de las propuestas adicionales.

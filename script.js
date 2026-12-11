@@ -41,7 +41,6 @@ form.addEventListener('submit', (event) => {
 
 form.addEventListener('input', () => {
     if (sendForm) {
-        console.log("validando")
         validateName()
         validateLast()
         validateEmail()
