@@ -23,13 +23,13 @@
       <div class="contact__field contact__field--text contact__field--name">
         <label for="name" class="contact__label">First Name<span class="contact__required" aria-hidden="true">*</span></label>
         <input class="contact__input" type="text" name="name" id="name" autocomplete="given-name" aria-describedby="errorName" required>
-        <p class="contact__error" id="errorName" hidden>This field is required</p>
+        <p class="contact__error" id="errorName" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <div class="contact__field contact__field--text contact__field--last">
         <label for="last" class="contact__label">Last Name<span class="contact__required" aria-hidden="true">*</span></label>
         <input class="contact__input" type="text" name="last" id="last" autocomplete="family-name" aria-describedby="errorLast" required>
-        <p class="contact__error" id="errorLast" hidden>This field is required</p>
+        <p class="contact__error" id="errorLast" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <div class="contact__field contact__field--text">
@@ -50,13 +50,13 @@
             <input class="contact__option-selected" type="radio" name="query" id="request" value="request" aria-describedby="errorQuery">
           </label>
         </div>
-        <p class="contact__error" id="errorQuery" hidden>Please select a query type</p>
+        <p class="contact__error" id="errorQuery" aria-live="polite" aria-atomic="true"></p>
       </fieldset>
 
       <div class="contact__field contact__field--text">
         <label for="message" class="contact__label">Message<span class="contact__required" aria-hidden="true">*</span></label>
         <textarea class="contact__input" name="message" id="message" aria-describedby="errorMessage" required></textarea>
-        <p class="contact__error" id="errorMessage" hidden>This field is required</p>
+        <p class="contact__error" id="errorMessage" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <div class="contact__field contact__field--consent">
@@ -64,7 +64,7 @@
           <label for="consent" class="contact__label">I consent to being contacted by the team<span class="contact__required" aria-hidden="true">*</span></label>
           <input class="contact__consent-checked" type="checkbox" name="consent" id="consent" aria-describedby="errorConsent" required>
         </div>
-        <p class="contact__error" id="errorConsent" hidden>To submit this form, please consent to being contacted</p>
+        <p class="contact__error" id="errorConsent" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <button class="contact__button">Submit</button>

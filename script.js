@@ -111,22 +111,26 @@ function validateQuery() {
 }
 
 function nameEmpty() {
-    errorName.removeAttribute('hidden')
+    if (errorName.textContent !== 'This field is required') {
+        errorName.textContent = 'This field is required'
+    }
     inputName.setAttribute('aria-invalid', 'true')
 }
 
 function nameCorrect() {
-    errorName.setAttribute('hidden', '')
+    errorName.textContent = ''
     inputName.setAttribute('aria-invalid', 'false')
 }
 
 function lastEmpty() {
-    errorLast.removeAttribute('hidden')
+    if (errorLast.textContent !== 'This field is required') {
+        errorLast.textContent = 'This field is required'
+    }
     inputLast.setAttribute('aria-invalid', 'true')
 }
 
 function lastCorrect() {
-    errorLast.setAttribute('hidden', '')
+    errorLast.textContent = ''
     inputLast.setAttribute('aria-invalid', 'false')
 }
 
@@ -150,33 +154,39 @@ function emailCorrect() {
 }
 
 function messageEmpty() {
-    errorMessage.removeAttribute('hidden')
+    if (errorMessage.textContent !== 'This field is required') {
+        errorMessage.textContent = 'This field is required'
+    }
     inputMessage.setAttribute('aria-invalid', 'true')
 }
 
 function messageCorrect() {
-    errorMessage.setAttribute('hidden', '')
+    errorMessage.textContent = ''
     inputMessage.setAttribute('aria-invalid', 'false')
 }
 
 function consentEmpty() {
-    errorConsent.removeAttribute('hidden')
+    if (errorConsent.textContent !== 'To submit this form, please consent to being contacted') {
+        errorConsent.textContent = 'To submit this form, please consent to being contacted'
+    }
     inputConsent.setAttribute('aria-invalid', 'true')
 }
 
 function consentCorrect() {
-    errorConsent.setAttribute('hidden', '')
+    errorConsent.textContent = ''
     inputConsent.setAttribute('aria-invalid', 'false')
 }
 
 function queryEmpty() {
-    errorQuery.removeAttribute('hidden')
+    if (errorQuery.textContent !== 'Please select a query type') {
+        errorQuery.textContent = 'Please select a query type'
+    }
     inputEnquiry.setAttribute('aria-invalid', 'true')
     inputRequest.setAttribute('aria-invalid', 'true')
 }
 
 function queryCorrect() {
-    errorQuery.setAttribute('hidden', '')
+    errorQuery.textContent = ''
     inputEnquiry.setAttribute('aria-invalid', 'false')
     inputRequest.setAttribute('aria-invalid', 'false')
 }
