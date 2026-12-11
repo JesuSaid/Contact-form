@@ -280,6 +280,17 @@ textarea.contact__input {
     margin-inline-start: var(--space-sm);
 }
 
+.visually-hidden {
+    position: absolute;
+    inline-size: 0.0625rem;
+    block-size: 0.0625rem;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 @media screen and (min-width: 40rem) {
     body {
         display: flex;

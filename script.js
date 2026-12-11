@@ -13,12 +13,16 @@ const errorQuery = document.getElementById('errorQuery')
 const inputEnquiry = document.getElementById('enquiry')
 const inputRequest = document.getElementById('request')
 const success = document.getElementById('success')
+const visually = document.getElementById('success-status')
 
 let sendForm = false
+let successAnnouncementTimer
 
 form.addEventListener('submit', (event) => {
+    clearTimeout(successAnnouncementTimer)
     event.preventDefault()
     success.setAttribute('hidden','')
+    visually.textContent = ""
     sendForm = true
     const statusName = validateName()
     const statusLast = validateLast()
@@ -29,6 +33,9 @@ form.addEventListener('submit', (event) => {
     
     if (statusName && statusLast && statusEmail && statusQuery && statusMessage && statusConsent) {
         success.removeAttribute('hidden')
+        successAnnouncementTimer = setTimeout(() => {
+            visually.textContent = "Message Sent! Thanks for completing the form. We'll be in touch soon!"
+        }, 0)
     }
 })
 
