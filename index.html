@@ -34,8 +34,8 @@
 
       <div class="contact__field contact__field--text">
         <label for="email" class="contact__label">Email Address<span class="contact__required" aria-hidden="true">*</span></label>
-        <input class="contact__input" type="email" name="email" id="email" autocomplete="email" aria-describedby="errorEmail" required>
-        <p class="contact__error" id="errorEmail" hidden>This field is required</p>
+        <input class="contact__input" type="email" name="email" id="email" autocomplete="email" aria-describedby="errorEmail" aria-invalid="false" required>
+        <p class="contact__error" id="errorEmail" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <fieldset class="contact__queryType">

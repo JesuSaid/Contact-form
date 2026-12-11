@@ -82,6 +82,11 @@ button, input, textarea {
     color: var(--color-error);
 }
 
+.contact__error:empty {
+    position: absolute;
+    margin: 0;
+}
+
 .contact__queryType > .contact__error, .contact__field--consent > .contact__error {
     margin-block-start: var(--space-sm);
 }

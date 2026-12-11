@@ -131,19 +131,21 @@ function lastCorrect() {
 }
 
 function emailEmpty() {
-    errorEmail.removeAttribute('hidden')
     inputEmail.setAttribute("aria-invalid", "true")
-    errorEmail.textContent = 'This field is required'
+    if (errorEmail.textContent !== 'This field is required') {
+        errorEmail.textContent = 'This field is required'
+    }
 }
 
 function emailInvalid() {
-    errorEmail.removeAttribute('hidden')
     inputEmail.setAttribute('aria-invalid', 'true')
-    errorEmail.textContent = 'Valid email required'
+    if (errorEmail.textContent !== 'Valid email required') {
+        errorEmail.textContent = 'Valid email required'
+    }
 }
 
 function emailCorrect() {
-    errorEmail.setAttribute('hidden', '')
+    errorEmail.textContent = ''
     inputEmail.setAttribute('aria-invalid', 'false')
 }
 
